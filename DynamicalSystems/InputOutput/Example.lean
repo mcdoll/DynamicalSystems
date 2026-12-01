@@ -35,7 +35,7 @@ theorem smul_isFiniteGainStableWith' {k : ℝ≥0} (p : ℝ≥0∞) (hf : AEStro
         · exact hf.restrict.smul (hu.aestronglyMeasurable <| hs t)
         filter_upwards [h_bound.filter_mono ae_restrict_le] with x hbdd
         rw [NNReal.toReal_le ‖f x‖₊ k] at hbdd
-        simp only [coe_nnnorm] at hbdd
+        simp only [coe_nnNorm] at hbdd
         grw [norm_smul, hbdd]
       _ = _ := by simp
 

@@ -129,8 +129,9 @@ variable [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [Norm
 
 variable {Φ : ℝ → E → E} {f : ℝ → E → E} {v : ℝ → E → E} {x₀ : E} (s : Set ℝ) {t : ℝ}
 
-theorem foo₁' {f : ℝ → E → F} {g : ℝ → E} (hf : DifferentiableAt ℝ f.uncurry (t, g t))
-    (hg : DifferentiableAt ℝ g t) :
+theorem foo₁' (f : ℝ → E → F) (g : ℝ → E)
+    (hf : DifferentiableAt ℝ f.uncurry (t, g t) := by fun_prop)
+    (hg : DifferentiableAt ℝ g t := by fun_prop) :
     deriv (fun s ↦ f s (g s)) t = deriv (f · (g t)) t + fderiv ℝ (f t) (g t) (deriv g t) := calc
   _ = deriv (fun s ↦ f.uncurry (s, (g s))) t := by simp
   _ = (fderiv ℝ f.uncurry (t, g t)) (deriv (fun s ↦ (s, g s)) t) := by
@@ -140,8 +141,8 @@ theorem foo₁' {f : ℝ → E → F} {g : ℝ → E} (hf : DifferentiableAt ℝ
     simp [fderiv_uncurry f hf, hg]
 
 theorem foo₂' {f : ℝ → E → F → G} {g₁ : ℝ → E} {g₂ : ℝ → F}
-    (hf : DifferentiableAt ℝ (fun t ↦ (f t ·).uncurry).uncurry (t, g₁ t, g₂ t))
-    (hg₁ : DifferentiableAt ℝ g₁ t) (hg₂ : DifferentiableAt ℝ g₂ t) :
+    (hf : DifferentiableAt ℝ (fun t ↦ (f t ·).uncurry).uncurry (t, g₁ t, g₂ t) := by fun_prop)
+    (hg₁ : DifferentiableAt ℝ g₁ t := by fun_prop) (hg₂ : DifferentiableAt ℝ g₂ t := by fun_prop) :
     deriv (fun s ↦ f s (g₁ s) (g₂ s)) t =
       deriv (f · (g₁ t) (g₂ t)) t +
       fderiv ℝ (f t · (g₂ t)) (g₁ t) (deriv g₁ t) +
@@ -150,16 +151,16 @@ theorem foo₂' {f : ℝ → E → F → G} {g₁ : ℝ → E} {g₂ : ℝ → F
   calc
     _ = deriv (fun s ↦ f'.uncurry (s, (g₂ s))) t := by simp [f']
     _ = deriv (f' · (g₂ t)) t + fderiv ℝ (f' t) (g₂ t) (deriv g₂ t) := by
-      exact foo₁' (by fun_prop) hg₂
+      exact foo₁' _ g₂
     _ = _ := by
       congr
-      exact foo₁' (f := (f · · (g₂ t))) (by fun_prop) hg₁
+      exact foo₁' (f · · (g₂ t)) g₁
 
 
 theorem foo₁ (hv : DifferentiableAt ℝ v.uncurry (t, Φ t x₀)) (hΦ : DifferentiableAt ℝ (Φ · x₀) t) :
     deriv (fun s ↦ v s (Φ s x₀)) t =
-    deriv (v · (Φ t x₀)) t + fderiv ℝ (v t) (Φ t x₀) (deriv (Φ · x₀) t) := by
-  apply foo₁' hv hΦ
+    deriv (v · (Φ t x₀)) t + fderiv ℝ (v t) (Φ t x₀) (deriv (Φ · x₀) t) :=
+  foo₁' _ _
 
 /-theorem foo₂ (hΦ : IsFundamentalSolution Φ f) (hv : DifferentiableAt ℝ v.uncurry (t, Φ t x₀)) :
     deriv (fun s ↦ v s (Φ s x₀)) t =

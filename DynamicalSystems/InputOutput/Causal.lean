@@ -54,13 +54,13 @@ structure IsCausal (f : (α → E) → α → F) (s : ι → Set α) (p : ℝ≥
 theorem IsCausal.add (hf : IsCausal f s p μ) (hg : IsCausal g s p μ) : IsCausal (f + g) s p μ := by
   constructor
   · intro u hu
-    have := hf.1 hu
-    have := hg.1 hu
+    have := hf.memLpLoc hu
+    have := hg.memLpLoc hu
     simp only [Pi.add_apply]
     fun_prop
   · intro t u hu
-    have hf' := hf.2 t u hu
-    have hg' := hg.2 t u hu
+    have hf' := hf.causal t u hu
+    have hg' := hg.causal t u hu
     simp only [Pi.add_apply, indicator_add', hf', hg']
 
 /- Todo:
@@ -70,7 +70,7 @@ theorem IsCausal.add (hf : IsCausal f s p μ) (hg : IsCausal g s p μ) : IsCausa
 theorem IsCausal.eq_of_eq (hf : IsCausal f s p μ) {u v : α → E} {t : ι} (hu : MemLpLoc u p μ)
     (hv : MemLpLoc v p μ) (h : (s t).indicator u = (s t).indicator v) :
     (s t).indicator (f u) = (s t).indicator (f v) := by
-  rw [← hf.2 t u hu, ← hf.2 t v hv, h]
+  rw [← hf.causal t u hu, ← hf.causal t v hv, h]
 
 theorem isCausal_of_eq_of_eq (h_memLpLoc : ∀ u, MemLpLoc u p μ → MemLpLoc (f u) p μ)
     (hs : ∀ t, MeasurableSet (s t))

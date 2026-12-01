@@ -37,8 +37,7 @@ theorem snd_hamiltonvf (H : WithLp 2 (E × E) → ℝ) (ζ : WithLp 2 (E × E)) 
 
 theorem norm_hamiltonvf_eq_norm_gradient (H : WithLp 2 (E × E) → ℝ) (ζ : WithLp 2 (E × E)) :
     ‖hamiltonvf H ζ‖ = ‖gradient H ζ‖ := by
-  suffices ‖hamiltonvf H ζ‖ ^ 2 = ‖gradient H ζ‖ ^ 2 by
-    simpa using this
+  suffices ‖hamiltonvf H ζ‖ ^ 2 = ‖gradient H ζ‖ ^ 2 by simpa
   simp_rw [norm_sq_eq_re_inner (𝕜 := ℝ), WithLp.prod_inner_apply]
   simp [add_comm]
 
@@ -50,8 +49,7 @@ theorem exists_hamiltonvf_autonomousFlow (hbdd : ∃ C, LipschitzWith C (gradien
     apply (this.lipschitzWith_iff C).mpr hC
   apply AddMonoidHomClass.isometry_of_norm
   intro x
-  suffices ‖WithLp.toLp 2 (-x.snd, x.fst)‖ ^ 2 = ‖x‖ ^ 2 by
-    simpa using this
+  suffices ‖WithLp.toLp 2 (-x.snd, x.fst)‖ ^ 2 = ‖x‖ ^ 2 by simpa
   simp_rw [norm_sq_eq_re_inner (𝕜 := ℝ), WithLp.prod_inner_apply]
   simp [add_comm]
 

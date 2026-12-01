@@ -51,7 +51,7 @@ theorem norm_copy {f : WithLp p (E × F)} (h : p = p') :
 
 theorem ennnorm_copy {f : WithLp p (E × F)} [hp : Fact (1 ≤ p)] [hp : Fact (1 ≤ p')] (h : p = p') :
       ‖f.copy p'‖ₑ = ‖f‖ₑ := by
-    refine enorm_eq_iff_norm_eq.mpr ?_
+    refine eNorm_eq_iff_norm_eq.mpr ?_
     exact norm_copy h
 
 theorem prod_enorm_eq_sup (f : WithLp ∞ (E × F)) : ‖f‖ₑ = ‖f.fst‖ₑ ⊔ ‖f.snd‖ₑ := rfl
@@ -70,9 +70,9 @@ theorem eLpNorm_withLp_prod [hp : Fact (1 ≤ p)] (hp' : p ≠ ∞) (hf : AEStro
   have hfg : AEStronglyMeasurable (fun x ↦ WithLp.toLp p (f x, g x)) μ := by fun_prop
   have hp'' : 0 < p.toReal := (ENNReal.toReal_pos_iff_ne_top p).mpr hp'
   have hp''' : p ≠ 0 := (lt_of_lt_of_le zero_lt_one hp.out).ne'
-  simp_rw [MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal hp''' hp' hf]
-  simp_rw [MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal hp''' hp' hg]
-  simp_rw [MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal hp''' hp' hfg]
+  simp_rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp''' hp' hf]
+  simp_rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp''' hp' hg]
+  simp_rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp''' hp' hfg]
   simp_rw [← ENNReal.rpow_mul]
   simp_rw [one_div_mul_cancel hp''.ne']
   simp only [ENNReal.rpow_one]
@@ -81,7 +81,7 @@ theorem eLpNorm_withLp_prod [hp : Fact (1 ≤ p)] (hp' : p ≠ ∞) (hf : AEStro
   rw [← ENNReal.toReal_eq_toReal_iff' (by simp) (by simp)]
   rw [ENNReal.toReal_add (by simp) (by simp)]
   simp_rw [← ENNReal.toReal_rpow]
-  simp only [toReal_enorm]
+  simp only [toReal_eNorm]
   rw [WithLp.prod_norm_eq_add hp'']
   simp only [WithLp.toLp_fst, WithLp.toLp_snd]
   rw [← Real.rpow_mul (by positivity), one_div_mul_cancel hp''.ne']
@@ -94,9 +94,9 @@ theorem eLpNorm_withLp_prod' [hp : Fact (1 ≤ p)] (hp' : p ≠ ∞) (hf : AEStr
   have hfg : AEStronglyMeasurable (fun x ↦ WithLp.toLp p (f x, g x)) μ := by fun_prop
   have hp'' : 0 < p.toReal := (ENNReal.toReal_pos_iff_ne_top p).mpr hp'
   have hp''' : p ≠ 0 := (lt_of_lt_of_le zero_lt_one hp.out).ne'
-  simp_rw [MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal hp''' hp' hf]
-  simp_rw [MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal hp''' hp' hg]
-  simp_rw [MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal hp''' hp' hfg]
+  simp_rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp''' hp' hf]
+  simp_rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp''' hp' hg]
+  simp_rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp''' hp' hfg]
   simp_rw [← ENNReal.rpow_mul]
   simp_rw [one_div_mul_cancel hp''.ne']
   simp only [ENNReal.rpow_one]
@@ -106,7 +106,7 @@ theorem eLpNorm_withLp_prod' [hp : Fact (1 ≤ p)] (hp' : p ≠ ∞) (hf : AEStr
   rw [← ENNReal.toReal_eq_toReal_iff' (by simp) (by simp)]
   rw [ENNReal.toReal_add (by simp) (by simp)]
   simp_rw [← ENNReal.toReal_rpow]
-  simp only [toReal_enorm]
+  simp only [toReal_eNorm]
   rw [WithLp.prod_norm_eq_add hp'']
   simp only [WithLp.toLp_fst, WithLp.toLp_snd]
   rw [← Real.rpow_mul (by positivity), one_div_mul_cancel hp''.ne']
@@ -125,7 +125,7 @@ theorem eLpNorm_withLp_prod_le_add [hp : Fact (1 ≤ p)] (hf : AEStronglyMeasura
   · unfold eLpNorm
     have hfg : AEStronglyMeasurable (fun x ↦ WithLp.toLp p (f x, g x)) μ := by fun_prop
     simp only [hp', ENNReal.top_ne_zero, ↓reduceIte, hf, hg, hfg]
-    apply MeasureTheory.eLpNormEssSup_le_of_ae_enorm_bound
+    apply eLpNormEssSup_le_of_ae_eNorm_bound
     simp only [← WithLp.ennnorm_copy hp', WithLp.copy_toLp, WithLp.prod_enorm_eq_sup,
       WithLp.toLp_fst, WithLp.toLp_snd, sup_le_iff, eventually_and]
     constructor
@@ -187,11 +187,11 @@ theorem add_le_eLpNorm_withLp_prod [hp : Fact (1 ≤ p)] (hf : AEStronglyMeasura
     gcongr
     · apply eLpNormEssSup_mono_enorm_ae'
       filter_upwards with x
-      refine enorm_le_iff_norm_le.mpr ?_
+      refine eNorm_le_iff_norm_le.mpr ?_
       convert! WithLp.norm_fst_le _ (WithLp.toLp p (f x, g x))
     · apply eLpNormEssSup_mono_enorm_ae'
       filter_upwards with x
-      refine enorm_le_iff_norm_le.mpr ?_
+      refine eNorm_le_iff_norm_le.mpr ?_
       convert! WithLp.norm_snd_le _ (WithLp.toLp p (f x, g x))
 
 

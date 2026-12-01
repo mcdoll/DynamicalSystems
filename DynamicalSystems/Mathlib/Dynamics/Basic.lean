@@ -116,7 +116,7 @@ theorem nnnorm_fderiv_le_nnbound (hf : IsLinearlyBddVectorField f) (x : E) :
 
 theorem lipschitzWith (hf : IsLinearlyBddVectorField f) :
     LipschitzWith hf.nnbound f :=
-  lipschitzWith_of_nnnorm_fderiv_le hf.differentiable hf.nnnorm_fderiv_le_nnbound
+  lipschitzWith_of_nnNorm_fderiv_le hf.differentiable hf.nnnorm_fderiv_le_nnbound
 
 theorem isCompleteVectorField [CompleteSpace E] (hf : IsLinearlyBddVectorField f) :
     IsCompleteVectorField (fun _ ↦ f) := by

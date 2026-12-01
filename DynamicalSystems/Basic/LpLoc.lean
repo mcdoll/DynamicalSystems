@@ -40,7 +40,7 @@ theorem eLpNorm_add_measure {f : α → ε} (hμ : AEStronglyMeasurable f μ)
   rcases p.trichotomy with (rfl | rfl | hp)
   · simp [hμ, hν]
   · simp only [eLpNorm_exponent_top, hμ, hν, hμ.add_measure hν]
-    refine eLpNormEssSup_le_of_ae_enorm_bound ?_
+    refine eLpNormEssSup_le_of_ae_eNorm_bound ?_
     simp only [ae_add_measure_iff]
     constructor
     · have : ∀ᵐ (x : α) ∂μ, ‖f x‖ₑ ≤ eLpNormEssSup f μ :=
@@ -56,7 +56,7 @@ theorem eLpNorm_add_measure {f : α → ε} (hμ : AEStronglyMeasurable f μ)
   · rw [ENNReal.toReal_pos_iff] at hp
     simp_rw [eLpNorm_eq_eLpNorm' hp.1.ne' hp.2.ne hμ, eLpNorm_eq_eLpNorm' hp.1.ne' hp.2.ne hν,
       eLpNorm_eq_eLpNorm' hp.1.ne' hp.2.ne (hμ.add_measure hν),
-      eLpNorm'_eq_lintegral_enorm, one_div, lintegral_add_measure]
+      eLpNorm'_eq_lintegral_eNorm, one_div, lintegral_add_measure]
     apply ENNReal.rpow_add_le_mul_rpow_add_rpow''
 
 end eLpNorm

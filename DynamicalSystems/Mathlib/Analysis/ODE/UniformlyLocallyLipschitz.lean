@@ -237,7 +237,7 @@ theorem UniformlyLocallyLipschitzOn.exists_forall_mem_closedBall_eq_isIntegralCu
     ∀ x ∈ Metric.closedBall x₀ r, α x t₀ = x ∧
     IsIntegralCurveOn (α x) f (Set.Icc (t₀ - ε) (t₀ + ε)) := by
   obtain ⟨ε, hε, a, r, L, K, ha, hr, h⟩ := hf.isPicardLindelof hf' hs
-  use ε, hε, r.1, hr
+  use ε, hε, r.val, hr
   exact h.exists_forall_mem_closedBall_eq_isIntegralCurveOn
 
 /-- If `f` is continuous and uniformly locally Lipschitz, then the ODE `d/dt x = f t x` has a local
@@ -259,7 +259,7 @@ theorem UniformlyLocallyLipschitz.exists_forall_mem_closedBall_eq_isIntegralCurv
     ∀ x ∈ Metric.closedBall x₀ r, α x t₀ = x ∧
     IsIntegralCurveOn (α x) f (Set.Icc (t₀ - ε) (t₀ + ε)) := by
   obtain ⟨ε, hε, a, r, L, K, ha, hr, h⟩ := hf.isPicardLindelof hf' t₀ x₀
-  use ε, hε, r.1, hr
+  use ε, hε, r.val, hr
   exact h.exists_forall_mem_closedBall_eq_isIntegralCurveOn
 
 

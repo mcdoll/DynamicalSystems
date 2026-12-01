@@ -232,7 +232,7 @@ theorem IsCausal.isFiniteGainStableWith (hf : IsCausal f s p μ) (hs : ∀ t, Is
     IsFiniteGainStableWith f k β s p μ := by
   constructor
   · intro u hu
-    apply hf.1 hu
+    apply hf.memLpLoc hu
   · intro t u hu
     calc
       _ = eLpNorm ((s t).indicator (f u)) p μ :=

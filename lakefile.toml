@@ -14,12 +14,12 @@ warn.sorry = true
 [[require]]
 name = "verso"
 scope = "leanprover"
-rev = "v4.36.0-rc2"
+rev = "v4.37.0-rc1"
 
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.36.0-rc2"
+rev = "master-2026-11-30"
 
 [[require]]
 name = "axiom-audit"
