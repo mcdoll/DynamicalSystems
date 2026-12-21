@@ -8,6 +8,7 @@ import DynamicalSystems.InputOutput.Dissipative
 import DynamicalSystems.InputOutput.Example
 import DynamicalSystems.InputOutput.ProdLp
 import DynamicalSystems.InputOutput.Stability
+import DynamicalSystems.Mathlib.Analysis.Calculus.Gradient
 import DynamicalSystems.Mathlib.Analysis.Calculus.Flow
 import DynamicalSystems.Mathlib.Analysis.Calculus.IsStrictLocalMax
 import DynamicalSystems.Mathlib.Analysis.ODE.Caratheodory
