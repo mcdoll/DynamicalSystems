@@ -48,6 +48,7 @@ instance [Finite n] [Finite m] : IsNormableSpace 𝕜 (Matrix m n 𝕜) where
 variable [Fintype m] [Fintype n] [Fintype l]
 
 variable (𝕜 m n l) in
+/-- Matrix multiplication as a continuous linear map. -/
 def mulCLM : Matrix m n 𝕜 →L[𝕜] Matrix n l 𝕜 →L[𝕜] Matrix m l 𝕜 :=
   LinearMap.toContinuousLinearMap
     (LinearMap.toContinuousLinearMap.toLinearMap ∘ₗ
