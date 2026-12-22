@@ -11,6 +11,7 @@ import DynamicalSystems.InputOutput.Stability
 import DynamicalSystems.Mathlib.Analysis.Calculus.Gradient
 import DynamicalSystems.Mathlib.Analysis.Calculus.Flow
 import DynamicalSystems.Mathlib.Analysis.Calculus.IsStrictLocalMax
+import DynamicalSystems.Mathlib.Analysis.Calculus.Matrix
 import DynamicalSystems.Mathlib.Analysis.DerivCont
 import DynamicalSystems.Mathlib.Analysis.ODE.Caratheodory
 import DynamicalSystems.Mathlib.Analysis.ODE.ExistUnique
