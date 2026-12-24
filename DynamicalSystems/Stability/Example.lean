@@ -82,23 +82,68 @@ variable {A : E →L[ℝ] E}
 
 attribute [fun_prop] differentiable_inner
 
+/-- The quadratic energy `x ↦ ⟪P x, x⟫` is a Lyapunov function for `d/dt x = A x` if
+`P` is symmetric, the energy is nonnegative, and `⟪P (A x), x⟫ ≤ 0` for every `x`. -/
+theorem isLyapunov_weighted_inner_expFlow {P : E →L[ℝ] E}
+    (hP : (P : E →ₗ[ℝ] E).IsSymmetric) (hP_nonneg : ∀ x, 0 ≤ inner ℝ (P x) x)
+    (hA : ∀ x, inner ℝ (P (A x)) x ≤ 0) :
+    IsLyapunov (fun x ↦ inner ℝ (P x) x) A.expFlow := by
+  apply Flow.isLyapunov (by fun_prop) hP_nonneg (by fun_prop)
+  intro x
+  rw [deriv_expFlow, fderiv_inner_apply ℝ (by fun_prop) (by fun_prop)]
+  simp only [ContinuousLinearMap.fderiv, fderiv_fun_id, ContinuousLinearMap.id_apply]
+  have h_sym : inner ℝ (P x) (A x) = inner ℝ x (P (A x)) := by
+    simpa only [ContinuousLinearMap.coe_coe] using hP x (A x)
+  rw [h_sym, real_inner_comm (P (A x)) x]
+  exact add_nonpos (hA x) (hA x)
+
 /-- The function `x ↦ ⟪x, x⟫` is a Lyapunov function for the system `d/dt x = (-A) • x`. -/
 theorem isLyapunov_inner_expFlow (hA : A.IsPositive) :
     IsLyapunov (fun x : E ↦ inner ℝ x x) ((-A).expFlow) := by
-  apply Flow.isLyapunov (by fun_prop) (fun _ ↦ real_inner_self_nonneg) (by fun_prop)
-  intro x
-  rw [deriv_expFlow, fderiv_inner_apply ℝ (by fun_prop) (by fun_prop)]
-  simp [hA.inner_left_eq_inner_right, hA.inner_nonneg_right]
+  have h := isLyapunov_weighted_inner_expFlow (A := -A) (P := .id ℝ E)
+    LinearMap.IsSymmetric.id (fun _ ↦ real_inner_self_nonneg) (fun x ↦ by
+      simpa only [ContinuousLinearMap.id_apply, neg_apply, inner_neg_left,
+        neg_nonpos] using hA.inner_nonneg_left x)
+  simpa only [ContinuousLinearMap.id_apply] using h
 
 open scoped Topology
 
 variable [ProperSpace E]
 
+/-- A coercive symmetric quadratic energy with nonpositive orbital derivative certifies stability
+of the origin of `d/dt x = A x`. -/
+theorem isStableOn_expFlow_of_weighted_inner {P : E →L[ℝ] E}
+    (hP : (P : E →ₗ[ℝ] E).IsSymmetric) (hP_coercive : IsCoercive (innerSL ℝ ∘L P))
+    (hA : ∀ x, inner ℝ (P (A x)) x ≤ 0) : (𝓝 0).IsStableOn A.expFlow (Set.Ici 0) := by
+  obtain ⟨C, hC, h_bound⟩ := hP_coercive
+  have h_norm (x : E) : C * ‖x‖ ^ 2 ≤ inner ℝ (P x) x := by
+    simpa [pow_two, mul_assoc, innerSL_apply_apply ℝ] using h_bound x
+  have h_lya := isLyapunov_weighted_inner_expFlow hP
+    (fun x ↦ (mul_nonneg hC.le (sq_nonneg _)).trans (h_norm x)) hA
+  refine h_lya.isStableOn_nhds ?_ (by simp) zero_lt_one ?_
+  · intro x
+    constructor
+    · intro hx
+      by_contra hne
+      exact (ne_of_gt ((mul_pos hC (pow_pos (norm_pos_iff.mpr hne) 2)).trans_le (h_norm x))) hx
+    · rintro rfl
+      simp
+  · refine (isCompact_closedBall (0 : E) (Real.sqrt (1 / C))).of_isClosed_subset
+      (isClosed_le h_lya.cont continuous_const) ?_
+    intro x (hx : inner ℝ (P x) x ≤ 1)
+    rw [Metric.mem_closedBall, dist_zero_right, Real.le_sqrt (norm_nonneg _) (by positivity)]
+    exact (le_div_iff₀ hC).mpr (by simpa only [mul_comm] using (h_norm x).trans hx)
+
 /-- The origin is stable under the forward flow of `d/dt x = r x` -/
 theorem isStableOn_expFlow (hA : A.IsPositive) : (𝓝 0).IsStableOn (-A).expFlow (Set.Ici 0) := by
-  apply (isLyapunov_inner_expFlow hA).isStableOn_nhds (by simp) (by simp) zero_lt_one
-  convert isCompact_closedBall (0 : E) 1 using 1
-  ext; simp
+  refine isStableOn_expFlow_of_weighted_inner (A := -A) (P := .id ℝ E)
+    LinearMap.IsSymmetric.id ?_ ?_
+  · refine ⟨1, zero_lt_one, fun x ↦ ?_⟩
+    change 1 * ‖x‖ * ‖x‖ ≤ inner ℝ x x
+    rw [one_mul, real_inner_self_eq_norm_mul_norm]
+  · intro x
+    simpa only [ContinuousLinearMap.id_apply, neg_apply, inner_neg_left,
+      neg_nonpos] using hA.inner_nonneg_left x
 
 end InnerProductSpace
 
